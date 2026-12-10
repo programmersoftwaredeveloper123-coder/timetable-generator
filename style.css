@@ -1,0 +1,2360 @@
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fafd;
+  --sidebar-bg: linear-gradient(180deg, #0b1f3f 0%, #133b7c 100%);
+  --text: #0f233d;
+  --text-muted: #556880;
+  --border: #dce4f0;
+  --blue: #133b7c;
+  --blue-hover: #0d2a5a;
+  --accent: #2563eb;
+  --gold: #d4af37;
+  --gold-hover: #b89424;
+  --gold-soft: rgba(212, 175, 55, 0.16);
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(15, 35, 61, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #081220;
+  --surface: #111f36;
+  --surface-alt: #172947;
+  --sidebar-bg: linear-gradient(180deg, #060d18 0%, #0d203f 100%);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #24395c;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --accent: #60a5fa;
+  --gold: #e0be4c;
+  --gold-hover: #c9a632;
+  --success: #4ade80;
+  --success-bg: rgba(21, 128, 61, 0.25);
+  --warning: #fbbf24;
+  --warning-bg: rgba(180, 83, 9, 0.25);
+  --danger: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.25);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.offline-banner {
+  background: #b45309;
+  color: #fff;
+  text-align: center;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 255px;
+  background: var(--sidebar-bg);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.logo-frame {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border-radius: 10px;
+  border: 2px solid var(--gold);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.dev-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.6px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 700;
+  border-left: 4px solid var(--gold);
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.sidebar-credit {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sidebar-credit small {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Main Area */
+.main-wrapper {
+  flex: 1;
+  margin-left: 255px;
+  min-width: 0;
+}
+
+.topbar {
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: var(--shadow);
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-heading {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+
+.chip-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  background: #fff;
+}
+
+.content-area {
+  padding: 1.5rem;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.3rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, #0b1f3f 0%, #15428a 100%);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.welcome-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dashboard-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.gold-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.8px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.stats-grid.three-cols {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0;
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.stat-icon.blue { background: rgba(37, 99, 235, 0.14); }
+.stat-icon.gold { background: var(--gold-soft); }
+.stat-icon.green { background: var(--success-bg); }
+.stat-icon.amber { background: var(--warning-bg); }
+.stat-icon.navy { background: rgba(19, 59, 124, 0.16); }
+.stat-icon.purple { background: rgba(124, 58, 237, 0.14); }
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.dashboard-grid, .two-col-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem;
+  align-items: start;
+}
+
+.weekly-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  align-items: end;
+  min-height: 170px;
+  padding-top: 0.75rem;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 34px;
+  height: 115px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #2563eb, #133b7c);
+  border-top: 3px solid var(--gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--blue-hover);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #0b1f3f;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  background: var(--gold-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.search-input {
+  max-width: 220px;
+  padding: 0.42rem 0.7rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-blue { background: rgba(37, 99, 235, 0.15); color: var(--accent); }
+.badge-gold { background: var(--gold-soft); color: #b89424; }
+.badge-easy { background: var(--success-bg); color: var(--success); }
+.badge-medium { background: var(--warning-bg); color: var(--warning); }
+.badge-difficult { background: var(--danger-bg); color: var(--danger); }
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.subject-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 10px;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.tabs-bar {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.alert-box.warning {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-bottom: 1rem;
+}
+
+.days-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.day-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.day-chip input {
+  width: auto;
+}
+
+.timetable-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.view-pills, .date-nav {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.view-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.view-pill.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.period-banner {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--gold);
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.session-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.session-card.completed {
+  border-left-color: var(--success);
+  opacity: 0.88;
+}
+
+.session-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.25rem;
+}
+
+.weekly-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+
+.week-col {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+
+.week-col-title {
+  font-weight: 700;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 2px solid var(--blue);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+}
+
+.month-head {
+  background: var(--blue);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.35rem;
+  border-radius: 5px;
+}
+
+.month-cell {
+  min-height: 85px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.month-cell.today {
+  border: 2px solid var(--gold);
+}
+
+.month-pill {
+  background: var(--blue);
+  color: #fff;
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.6rem 0;
+}
+
+.progress-bar {
+  height: 100%;
+}
+
+.progress-bar.blue { background: var(--accent); }
+.progress-bar.gold { background: var(--gold); }
+
+.big-num {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0.3rem 0;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table th, .data-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.timer-card {
+  text-align: center;
+}
+
+.timer-presets {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.preset-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn.active {
+  background: var(--gold);
+  color: #0b1f3f;
+  border-color: var(--gold);
+}
+
+.timer-circle {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 6px solid var(--blue);
+  margin: 0 auto 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-clock {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.profile-pic-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  background: #fff;
+}
+
+.small-muted {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stacked-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.about-card {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.about-top {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  background: #fff;
+  padding: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.about-foot {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 18, 32, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 2000;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.confirm-card {
+  max-width: 400px;
+}
+
+.modal-header {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 1.2rem;
+}
+
+.modal-footer {
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: 1.1rem;
+  right: 1.1rem;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  background: #0b1f3f;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+  font-size: 0.86rem;
+}
+
+.toast.error { border-left-color: #ef4444; }
+.toast.success { border-left-color: #22c55e; }
+
+
+/* PDF / Print Sheet - FC Barcelona (Blaugrana) Centered Layout */
+.pdf-preview-box {
+  background: linear-gradient(135deg, #061b3a 0%, #004d98 52%, #a50044 100%);
+  padding: 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid #edbb00;
+  overflow-x: auto;
+}
+
+.pdf-sheet {
+  background: #ffffff;
+  color: #111827;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 15mm 14mm;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  border-top: 6px solid #004d98;
+  border-bottom: 6px solid #a50044;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-head-centered {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2.5px solid #edbb00;
+}
+
+.pdf-logo {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 8px;
+  border: 2.5px solid #edbb00;
+  border-radius: 12px;
+  padding: 3px;
+  background: #ffffff;
+}
+
+.pdf-main-heading {
+  font-size: 16pt;
+  font-weight: 800;
+  color: #004d98 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-sub-heading {
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: #a50044 !important;
+  margin-bottom: 10px;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-meta-line {
+  font-size: 11pt;
+  color: #111827;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.pdf-period-line {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #004d98 !important;
+  margin-top: 6px;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 10pt;
+}
+
+.pdf-grid-table thead {
+  display: table-header-group;
+}
+
+.pdf-grid-table tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.pdf-grid-table th {
+  background: linear-gradient(90deg, #004d98 0%, #004d98 50%, #a50044 50%, #a50044 100%) !important;
+  color: #edbb00 !important;
+  border: 1px solid #004d98;
+  border-bottom: 2.5px solid #edbb00;
+  padding: 9px 10px;
+  text-align: center;
+  font-weight: 800;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-grid-table td {
+  border: 1px solid #dbe4f0;
+  padding: 9px 10px;
+  color: #1f2937;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.pdf-grid-table td.day-group-cell {
+  background: #f4f7fc !important;
+  font-weight: 800;
+  color: #004d98 !important;
+  border-left: 3px solid #a50044;
+  text-align: center;
+  vertical-align: middle;
+  width: 14%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-grid-table td.time-cell {
+  white-space: nowrap;
+  width: 15%;
+  text-align: center;
+}
+
+.pdf-grid-table td.code-cell {
+  white-space: nowrap;
+  width: 11%;
+  font-weight: 700;
+  color: #a50044 !important;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pdf-grid-table td.module-cell {
+  width: 34%;
+  text-align: center;
+}
+
+.pdf-grid-table td.diff-cell {
+  width: 12%;
+  text-align: center;
+}
+
+.pdf-grid-table td.type-cell {
+  width: 14%;
+  text-align: center;
+}
+
+.pdf-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 2px solid #004d98;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: #edbb00 !important;
+  background: #061b3a !important;
+  padding-bottom: 10px;
+  border-radius: 0 0 6px 6px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) Study Timer & Preferences */
+.barca-timer-grid {
+  align-items: stretch;
+}
+
+.barca-timer-card,
+.barca-prefs-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-timer-header {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.09), rgba(165, 0, 68, 0.09));
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 2px solid #edbb00;
+  text-align: left;
+}
+
+.barca-timer-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.barca-timer-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.85px;
+  color: #a50044;
+}
+
+[data-theme="dark"] .barca-timer-tag {
+  color: #edbb00;
+}
+
+.barca-timer-badge {
+  background: #004d98;
+  color: #edbb00;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid #edbb00;
+}
+
+.barca-timer-badge-alt {
+  background: #a50044;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.28rem 0.75rem;
+}
+
+.barca-timer-presets .preset-btn {
+  border-color: #004d98;
+  font-weight: 700;
+}
+
+.barca-timer-presets .preset-btn:hover {
+  background: rgba(0, 77, 152, 0.1);
+}
+
+.barca-timer-presets .preset-btn.active {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  border-color: #edbb00;
+}
+
+.barca-timer-circle {
+  background: radial-gradient(circle at top, rgba(0, 77, 152, 0.12), rgba(165, 0, 68, 0.08));
+  border: 6px solid #004d98;
+  box-shadow: 0 0 0 4px #edbb00, inset 0 0 0 3px rgba(165, 0, 68, 0.28);
+}
+
+.barca-timer-clock {
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.barca-timer-link {
+  max-width: 340px;
+  margin: 0 auto 1.1rem;
+  text-align: left;
+}
+
+.barca-btn-start {
+  background: #004d98;
+  color: #ffffff;
+  border: 1px solid #003870;
+}
+
+.barca-btn-start:hover {
+  background: #003870;
+}
+
+.barca-btn-pause {
+  background: #edbb00;
+  color: #071933;
+  font-weight: 800;
+  border: 1px solid #b89000;
+}
+
+.barca-btn-pause:hover {
+  background: #f5c614;
+}
+
+.barca-btn-reset {
+  background: #a50044;
+  color: #ffffff;
+  border: 1px solid #7d0033;
+}
+
+.barca-btn-reset:hover {
+  background: #7d0033;
+}
+
+.barca-prefs-actions {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.barca-btn-save-prefs {
+  background: linear-gradient(135deg, #004d98 0%, #a50044 100%);
+  color: #edbb00;
+  font-weight: 800;
+  border: 1.5px solid #edbb00;
+  padding: 0.65rem 1.35rem;
+}
+
+.barca-btn-save-prefs:hover {
+  filter: brightness(1.08);
+}
+
+.barca-prefs-form input:focus,
+.barca-timer-link select:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) Study Progress Styling */
+.barca-progress-grid {
+  align-items: stretch;
+}
+
+.barca-progress-stat,
+.barca-progress-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-progress-stat.stat-blue {
+  border-left: 4px solid #004d98;
+}
+
+.barca-progress-stat.stat-gold {
+  border-left: 4px solid #edbb00;
+}
+
+.barca-progress-stat.stat-crimson {
+  border-left: 4px solid #a50044;
+}
+
+.barca-stat-top,
+.barca-progress-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  margin-bottom: 0.25rem;
+}
+
+.barca-progress-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.85px;
+  color: #a50044;
+}
+
+[data-theme="dark"] .barca-progress-tag {
+  color: #edbb00;
+}
+
+.barca-track {
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.barca-fill-blue {
+  background: linear-gradient(90deg, #004d98, #1d70b8);
+}
+
+.barca-fill-gold {
+  background: linear-gradient(90deg, #d4a600, #edbb00);
+}
+
+.barca-big-num {
+  color: #004d98;
+}
+
+[data-theme="dark"] .barca-big-num {
+  color: #edbb00;
+}
+
+.barca-progress-header {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.08), rgba(165, 0, 68, 0.08));
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 2px solid #edbb00;
+}
+
+.barca-progress-badge {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid #edbb00;
+}
+
+.barca-subject-bars .progress-bar {
+  background: linear-gradient(90deg, #004d98 0%, #a50044 100%);
+}
+
+.barca-filter-select:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+.barca-progress-table .data-table th {
+  background: linear-gradient(90deg, #004d98 0%, #a50044 100%);
+  color: #edbb00;
+  font-weight: 800;
+  border-bottom: 2px solid #edbb00;
+}
+
+.barca-progress-table .data-table tbody tr:hover {
+  background: rgba(0, 77, 152, 0.06);
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) My Timetable Styling */
+.barca-tt-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-tt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.09), rgba(165, 0, 68, 0.09));
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  border-bottom: 2px solid #edbb00;
+  margin-bottom: 1rem;
+}
+
+.barca-tt-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.85px;
+  color: #a50044;
+  display: block;
+}
+
+[data-theme="dark"] .barca-tt-tag {
+  color: #edbb00;
+}
+
+.barca-tt-badge {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  font-weight: 800;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #edbb00;
+}
+
+.barca-tt-toolbar {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.barca-view-pills .view-pill {
+  font-weight: 700;
+  border-color: rgba(0, 77, 152, 0.35);
+}
+
+.barca-view-pills .view-pill:hover {
+  border-color: #004d98;
+  color: var(--text);
+}
+
+.barca-view-pills .view-pill.active {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  border-color: #edbb00;
+}
+
+.barca-date-input {
+  width: auto;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.84rem;
+}
+
+.barca-date-input:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+.barca-nav-btn {
+  background: #004d98;
+  color: #ffffff;
+  border: 1px solid #003870;
+}
+
+.barca-nav-btn:hover {
+  background: #003870;
+}
+
+.barca-today-btn {
+  background: #edbb00;
+  color: #071933;
+  font-weight: 800;
+  border: 1px solid #b89000;
+}
+
+.barca-today-btn:hover {
+  background: #f5c614;
+}
+
+.barca-period-banner {
+  background: linear-gradient(90deg, rgba(0, 77, 152, 0.1), rgba(165, 0, 68, 0.08));
+  border-left: 5px solid #edbb00;
+  color: var(--text);
+}
+
+.barca-tt-container .day-group-box {
+  border-top: 3px solid #004d98;
+}
+
+.barca-tt-container .day-group-header {
+  color: #004d98;
+  border-bottom-color: #a50044;
+}
+
+[data-theme="dark"] .barca-tt-container .day-group-header {
+  color: #edbb00;
+}
+
+.barca-tt-container .session-card {
+  border-left: 5px solid #004d98;
+}
+
+.barca-tt-container .session-card:nth-child(even) {
+  border-left-color: #a50044;
+}
+
+.barca-tt-container .week-col-title {
+  color: #004d98;
+  border-bottom-color: #a50044;
+}
+
+[data-theme="dark"] .barca-tt-container .week-col-title {
+  color: #edbb00;
+}
+
+.barca-tt-container .month-head {
+  background: #004d98;
+  color: #edbb00;
+}
+
+.barca-tt-container .month-pill {
+  background: linear-gradient(90deg, #004d98, #a50044);
+  color: #ffffff;
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) Create Timetable Styling */
+.barca-create-tabs .tab-btn {
+  border-color: rgba(0, 77, 152, 0.35);
+  transition: all 0.2s ease;
+}
+
+.barca-create-tabs .tab-btn:hover {
+  border-color: #004d98;
+  color: var(--text);
+}
+
+.barca-create-tabs .tab-btn.active {
+  background: linear-gradient(135deg, #004d98 0%, #a50044 100%);
+  color: #edbb00;
+  border-color: #edbb00;
+}
+
+.barca-create-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-create-header {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.09), rgba(165, 0, 68, 0.09));
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid #edbb00;
+}
+
+.barca-create-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.barca-create-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.85px;
+  color: #a50044;
+}
+
+[data-theme="dark"] .barca-create-tag {
+  color: #edbb00;
+}
+
+.barca-create-badge-blue {
+  background: #004d98;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+}
+
+.barca-create-badge-gold {
+  background: #edbb00;
+  color: #061b3a;
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #b89000;
+}
+
+.barca-create-form input:focus,
+.barca-create-form select:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+.barca-days-row .day-chip {
+  border-color: rgba(0, 77, 152, 0.3);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.barca-days-row .day-chip:has(input:checked) {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.14), rgba(165, 0, 68, 0.14));
+  border-color: #004d98;
+  color: var(--text);
+}
+
+.barca-days-row input[type="checkbox"] {
+  accent-color: #a50044;
+}
+
+.barca-create-actions {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.barca-btn-manual {
+  background: #004d98;
+  color: #ffffff;
+  border: 1px solid #003870;
+  padding: 0.65rem 1.35rem;
+}
+
+.barca-btn-manual:hover {
+  background: #003870;
+}
+
+.barca-btn-auto {
+  background: linear-gradient(135deg, #004d98 0%, #a50044 100%);
+  color: #edbb00;
+  font-weight: 800;
+  border: 1.5px solid #edbb00;
+  padding: 0.65rem 1.4rem;
+}
+
+.barca-btn-auto:hover {
+  filter: brightness(1.08);
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) Sidebar, Topbar, Dashboard, Subjects & Modals */
+.barca-sidebar {
+  background: linear-gradient(180deg, #05142b 0%, #004d98 52%, #5c0628 100%) !important;
+  border-right: 2px solid #edbb00;
+}
+
+.barca-sidebar-brand {
+  border-bottom: 2px solid rgba(237, 187, 0, 0.45) !important;
+}
+
+.barca-logo-frame {
+  border: 2.5px solid #edbb00 !important;
+  box-shadow: 0 0 10px rgba(237, 187, 0, 0.25);
+}
+
+.barca-sidebar-nav .nav-item:hover {
+  background: rgba(237, 187, 0, 0.14);
+}
+
+.barca-sidebar-nav .nav-item.active {
+  background: linear-gradient(90deg, rgba(0, 77, 152, 0.55), rgba(165, 0, 68, 0.65));
+  color: #edbb00;
+  font-weight: 800;
+  border-left: 4px solid #edbb00;
+}
+
+.barca-sidebar-footer {
+  border-top: 2px solid rgba(237, 187, 0, 0.35) !important;
+}
+
+.barca-topbar {
+  border-bottom: 2px solid #edbb00 !important;
+}
+
+.barca-status-pill {
+  border-color: rgba(0, 77, 152, 0.35);
+  font-weight: 700;
+}
+
+.barca-user-chip {
+  border-color: #edbb00;
+}
+
+.barca-welcome-banner {
+  background: linear-gradient(135deg, #05142b 0%, #004d98 55%, #a50044 100%) !important;
+  border-bottom: 3px solid #edbb00 !important;
+}
+
+.barca-dashboard-logo {
+  border: 2.5px solid #edbb00 !important;
+}
+
+.barca-btn-gold {
+  background: linear-gradient(135deg, #edbb00, #d4a600);
+  color: #05142b;
+  font-weight: 800;
+  border: 1px solid #b88f00;
+}
+
+.barca-btn-gold:hover {
+  background: linear-gradient(135deg, #f7c714, #c59b00);
+}
+
+.barca-btn-crimson {
+  background: #a50044;
+  color: #ffffff;
+  border: 1px solid #7d0033;
+}
+
+.barca-btn-crimson:hover {
+  background: #7d0033;
+}
+
+.barca-btn-blue {
+  background: #004d98;
+  color: #ffffff;
+  border: 1px solid #003870;
+}
+
+.barca-btn-blue:hover {
+  background: #003870;
+}
+
+.barca-btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  border: 1.5px solid #004d98;
+  font-weight: 700;
+}
+
+.barca-stat-card {
+  border-top: 4px solid #004d98;
+}
+
+.barca-stat-card.stat-blue {
+  border-left: 4px solid #004d98;
+}
+
+.barca-stat-card.stat-crimson {
+  border-left: 4px solid #a50044;
+}
+
+.barca-stat-card.stat-gold {
+  border-left: 4px solid #edbb00;
+}
+
+.barca-dash-card,
+.barca-subject-form-card,
+.barca-subject-list-card,
+.barca-modal-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-dash-header,
+.barca-sub-header,
+.barca-modal-header {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.08), rgba(165, 0, 68, 0.08));
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  border-bottom: 2px solid #edbb00;
+}
+
+.barca-dash-tag,
+.barca-sub-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.85px;
+  color: #a50044;
+  display: block;
+}
+
+[data-theme="dark"] .barca-dash-tag,
+[data-theme="dark"] .barca-sub-tag {
+  color: #edbb00;
+}
+
+.barca-sub-badge {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid #edbb00;
+}
+
+.barca-weekly-bars .bar-fill {
+  background: linear-gradient(180deg, #004d98, #a50044) !important;
+  border-top: 3px solid #edbb00 !important;
+}
+
+.barca-sub-form input:focus,
+.barca-sub-form select:focus,
+.barca-sub-form textarea:focus,
+.barca-search-input:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+.barca-sub-actions {
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.barca-subjects-cards .subject-card {
+  border-top: 4px solid #004d98;
+  border-left: 3px solid #a50044;
+}
+
+
+
+
+/* FC Barcelona (Blaugrana) Profile Styling */
+.barca-profile-card {
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(90deg, #004d98 0%, #004d98 38%, #edbb00 38%, #edbb00 44%, #a50044 44%, #a50044 82%, #edbb00 82%, #edbb00 88%, #004d98 88%, #004d98 100%) 1;
+}
+
+.barca-profile-header {
+  background: linear-gradient(135deg, rgba(0, 77, 152, 0.08), rgba(165, 0, 68, 0.08));
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid rgba(237, 187, 0, 0.55);
+}
+
+.barca-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barca-crest-pill {
+  background: linear-gradient(135deg, #004d98 0%, #004d98 52%, #a50044 52%, #a50044 100%);
+  color: #edbb00;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  border: 1.5px solid #edbb00;
+}
+
+.barca-badge {
+  background: rgba(0, 77, 152, 0.14);
+  color: #004d98;
+  border: 1px solid rgba(0, 77, 152, 0.3);
+}
+
+[data-theme="dark"] .barca-badge {
+  background: rgba(237, 187, 0, 0.14);
+  color: #edbb00;
+  border-color: rgba(237, 187, 0, 0.35);
+}
+
+.barca-avatar-box {
+  background: linear-gradient(90deg, rgba(0, 77, 152, 0.07) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(165, 0, 68, 0.08) 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid #a50044;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.barca-avatar-ring {
+  border: 3px solid #edbb00 !important;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.25);
+}
+
+.barca-avatar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.barca-avatar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.barca-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.barca-btn-crimson {
+  background: #a50044;
+  color: #ffffff;
+  border-color: #a50044;
+}
+
+.barca-btn-crimson:hover {
+  background: #820035;
+}
+
+.barca-save-bar {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.barca-btn-gold {
+  background: linear-gradient(135deg, #edbb00, #d4a600);
+  color: #091d36;
+  font-weight: 800;
+  border: 1px solid #b88f00;
+  padding: 0.65rem 1.4rem;
+}
+
+.barca-btn-gold:hover {
+  background: linear-gradient(135deg, #f5c414, #c59b00);
+}
+
+.barca-profile-form input:focus {
+  outline: none;
+  border-color: #004d98;
+  box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.16);
+}
+
+
+
+
+
+.print-only {
+  display: none;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 950;
+  }
+  .main-wrapper {
+    margin-left: 0;
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+  .page-heading {
+    display: none;
+  }
+  .dashboard-grid, .two-col-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print, .offline-banner, .toast-container, .modal-backdrop {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .pdf-sheet {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+
+
+
+
+
+
+
+/* FC Barcelona (Blaugrana) About Section */
+.barca-about-card {
+  padding: 0;
+  overflow: hidden;
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      #004d98 0%,
+      #004d98 38%,
+      #edbb00 38%,
+      #edbb00 44%,
+      #a50044 44%,
+      #a50044 82%,
+      #edbb00 82%,
+      #edbb00 88%,
+      #004d98 88%,
+      #004d98 100%
+    )
+    1;
+}
+
+.barca-about-banner {
+  background: linear-gradient(135deg, #061b3a 0%, #004d98 52%, #a50044 100%);
+  color: #ffffff;
+  padding: 2rem 1.5rem 1.6rem;
+  border-bottom: 3px solid #edbb00 !important;
+  text-align: center;
+}
+
+.barca-about-ribbon {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #edbb00;
+  background: rgba(6, 27, 58, 0.55);
+  border: 1px solid rgba(237, 187, 0, 0.45);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.barca-about-logo {
+  border: 3px solid #edbb00 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.barca-about-title {
+  color: #ffffff;
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+}
+
+.barca-about-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  margin: 0.25rem 0 0.85rem;
+}
+
+.barca-about-badge {
+  background: #edbb00;
+  color: #061b3a;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #fff2b2;
+}
+
+.barca-about-body {
+  padding: 1.4rem 1.5rem 0.5rem;
+}
+
+.barca-about-desc {
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.barca-about-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.15rem;
+}
+
+.barca-about-chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid #004d98;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.barca-about-chip:nth-child(2) {
+  border-left-color: #a50044;
+}
+
+.barca-about-chip:nth-child(3) {
+  border-left-color: #edbb00;
+}
+
+.barca-about-chip strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.barca-about-chip span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.barca-about-foot {
+  margin: 1rem 1.5rem 1.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.barca-about-foot strong {
+  color: #a50044;
+}
+
+[data-theme="dark"] .barca-about-foot strong {
+  color: #edbb00;
+}
+
+
+
+
+
+
+/* Light Mode: Royal White, Soft Gold & Subtle Violet Accent */
+:root {
+  --bg: #ffffff;
+  --surface: #fcfbfd;
+  --surface-alt: #f6f4fa;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --border: #e6e0ee;
+  --gold: #d4af37;
+  --gold-hover: #b8921e;
+}
+
+/* Dark Mode: Barcelona Blaugrana (Deep Blue, Crimson & Gold) */
+[data-theme="dark"] {
+  --bg: #051226;
+  --surface: #0b1d3a;
+  --surface-alt: #12284d;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border: #1e3a66;
+  --gold: #edbb00;
+  --gold-hover: #cfa300;
+}
+
+/* Settings Layout & Barcelona Accents */
+.settings-barca-grid {
+  align-items: stretch;
+}
+
+.settings-card {
+  border-top: 4px solid #004d98;
+  border-bottom: 3px solid #a50044;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-card:hover {
+  transform: translateY(-2px);
+}
+
+.settings-card-header {
+  background: linear-gradient(90deg, rgba(0, 77, 152, 0.08), rgba(165, 0, 68, 0.08));
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 2px solid #edbb00;
+}
+
+.settings-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.settings-pill-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #a50044;
+}
+
+[data-theme="dark"] .settings-pill-tag {
+  color: #edbb00;
+}
+
+.settings-badge {
+  background: linear-gradient(135deg, #004d98, #a50044);
+  color: #edbb00;
+  font-weight: 700;
+}
+
+.settings-theme-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid #edbb00;
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+
+.settings-note {
+  margin-bottom: 0.85rem;
+}
+
+.settings-btn-gold {
+  background: linear-gradient(135deg, #edbb00, #d4af37);
+  color: #081830;
+  font-weight: 800;
+  border: 1px solid #b38b12;
+  white-space: nowrap;
+}
+
+.settings-btn-gold:hover {
+  background: linear-gradient(135deg, #f7c714, #bd9418);
+}
+
+.settings-btn-blue {
+  background: #004d98;
+  color: #ffffff;
+  border: 1px solid #003a73;
+}
+
+.settings-btn-blue:hover {
+  background: #003a73;
+}
+
+.settings-btn-outline-barca {
+  background: transparent;
+  color: #004d98;
+  border: 1.5px solid #004d98;
+  font-weight: 700;
+}
+
+.settings-btn-outline-barca:hover {
+  background: rgba(0, 77, 152, 0.08);
+}
+
+[data-theme="dark"] .settings-btn-outline-barca {
+  color: #edbb00;
+  border-color: #edbb00;
+}
+
+[data-theme="dark"] .settings-btn-outline-barca:hover {
+  background: rgba(237, 187, 0, 0.12);
+}
+
+.settings-btn-crimson {
+  background: #a50044;
+  color: #ffffff;
+  border: 1px solid #7d0033;
+}
+
+.settings-btn-crimson:hover {
+  background: #7d0033;
+}

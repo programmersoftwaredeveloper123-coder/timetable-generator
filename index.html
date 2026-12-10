@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#004d98" />
+  <meta name="description" content="MY DAILY PLAN Personal Study Timetable Maker by SON OF ISRAEL SOFTWARE DEVELOPER" />
+  <title>MY DAILY PLAN | Personal Study Timetable Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Offline Status Banner -->
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    <span>You are currently offline. Your data is saved locally on this device.</span>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card confirm-card barca-modal-card">
+      <div class="modal-header barca-modal-header">
+        <h3 id="confirm-title">Confirm Action</h3>
+        <button type="button" class="icon-btn" id="confirm-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn barca-btn-crimson" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit / Track Session Modal -->
+  <div id="session-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card barca-modal-card">
+      <div class="modal-header barca-modal-header">
+        <h3>Edit &amp; Track Study Session</h3>
+        <button type="button" class="icon-btn" id="session-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-session-form" class="modal-body form-grid">
+        <input type="hidden" id="edit-session-id" />
+        <div class="form-group">
+          <label for="edit-session-subject">Subject *</label>
+          <select id="edit-session-subject" required></select>
+        </div>
+        <div class="form-group">
+          <label for="edit-session-date">Date *</label>
+          <input type="date" id="edit-session-date" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-session-start">Start Time *</label>
+          <input type="time" id="edit-session-start" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-session-end">End Time *</label>
+          <input type="time" id="edit-session-end" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-session-type">Study Type *</label>
+          <select id="edit-session-type" required>
+            <option value="Self Study">Self Study</option>
+            <option value="Revision">Revision</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Reading">Reading</option>
+            <option value="Practice">Practice</option>
+            <option value="Examination Preparation">Examination Preparation</option>
+            <option value="Research">Research</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-session-status">Status</label>
+          <select id="edit-session-status">
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-session-actual">Actual Study Duration (mins)</label>
+          <input type="number" id="edit-session-actual" min="0" max="1440" />
+        </div>
+        <div class="form-group">
+          <label for="edit-session-location">Study Location (Optional)</label>
+          <input type="text" id="edit-session-location" placeholder="e.g. Library, Study Room" />
+        </div>
+        <div class="form-group full-width">
+          <label for="edit-session-notes">Session Notes (Optional)</label>
+          <textarea id="edit-session-notes" rows="2" placeholder="Notes on what was studied..."></textarea>
+        </div>
+        <div class="modal-footer full-width">
+          <button type="button" class="btn btn-secondary" id="session-modal-cancel">Cancel</button>
+          <button type="submit" class="btn barca-btn-blue">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-layout no-print">
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <aside id="sidebar" class="sidebar barca-sidebar">
+      <div class="sidebar-brand barca-sidebar-brand">
+        <div class="logo-frame barca-logo-frame">
+          <img src="aaaaaa.jpg" alt="MY DAILY PLAN Logo" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <span class="app-title">MY DAILY PLAN</span>
+          <span class="dev-badge">SON OF ISRAEL</span>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav barca-sidebar-nav">
+        <button type="button" class="nav-item active" data-section="dashboard">📊 <span>Dashboard</span></button>
+        <button type="button" class="nav-item" data-section="subjects">📚 <span>My Subjects</span></button>
+        <button type="button" class="nav-item" data-section="create-timetable">🗓️ <span>Create Timetable</span></button>
+        <button type="button" class="nav-item" data-section="my-timetable">📋 <span>My Timetable</span></button>
+        <button type="button" class="nav-item" data-section="progress">📈 <span>Study Progress</span></button>
+        <button type="button" class="nav-item" data-section="timer">⏱️ <span>Study Timer</span></button>
+        <button type="button" class="nav-item" data-section="export-pdf">📄 <span>Export PDF</span></button>
+        <button type="button" class="nav-item" data-section="profile">👤 <span>My Profile</span></button>
+        <button type="button" class="nav-item" data-section="settings">⚙️ <span>Settings</span></button>
+        <button type="button" class="nav-item" data-section="about">ℹ️ <span>About</span></button>
+      </nav>
+
+      <div class="sidebar-footer barca-sidebar-footer">
+        <p class="sidebar-credit">SON OF ISRAEL<br /><small>SOFTWARE DEVELOPER</small></p>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar barca-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+          <span class="mobile-brand-label mobile-only">MY DAILY PLAN</span>
+          <h1 id="page-title" class="page-heading">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="status-badge" class="status-pill barca-status-pill">Local Storage Active</span>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" title="Switch Light / Dark Mode">🌙</button>
+          <div class="user-chip barca-user-chip" data-nav-target="profile">
+            <img id="topbar-avatar" src="assets/logo.webp" alt="Avatar" class="chip-avatar" />
+            <span id="topbar-username">User</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. DASHBOARD -->
+        <section id="section-dashboard" class="view-section active">
+          <div class="welcome-banner card barca-welcome-banner">
+            <div class="welcome-brand-row">
+              <img src="aaaaaa.jpg" alt="MY DAILY PLAN Logo" class="dashboard-logo barca-dashboard-logo" />
+              <div>
+                <span class="gold-tag">MY DAILY PLAN • PERSONAL STUDY ORGANIZER</span>
+                <h2 id="dashboard-welcome">Welcome to MY DAILY PLAN!</h2>
+                <p>Plan your study sessions, monitor your progress, and export clean timetables anytime.</p>
+              </div>
+            </div>
+            <div class="welcome-actions">
+              <button type="button" class="btn barca-btn-gold" data-nav-target="subjects">+ Add Subject</button>
+              <button type="button" class="btn barca-btn-crimson" data-nav-target="create-timetable">Create Timetable</button>
+            </div>
+          </div>
+
+          <div class="stats-grid barca-stats-grid">
+            <div class="stat-card card barca-stat-card stat-blue">
+              <div class="stat-icon blue">📚</div>
+              <div>
+                <span class="stat-label">Registered Subjects</span>
+                <strong id="stat-subjects" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card barca-stat-card stat-gold">
+              <div class="stat-icon gold">📅</div>
+              <div>
+                <span class="stat-label">Today's Sessions</span>
+                <strong id="stat-today" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card barca-stat-card stat-crimson">
+              <div class="stat-icon green">✅</div>
+              <div>
+                <span class="stat-label">Completed Sessions</span>
+                <strong id="stat-completed" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card barca-stat-card stat-gold">
+              <div class="stat-icon amber">⏳</div>
+              <div>
+                <span class="stat-label">Pending Sessions</span>
+                <strong id="stat-pending" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card card barca-stat-card stat-blue">
+              <div class="stat-icon navy">🕒</div>
+              <div>
+                <span class="stat-label">Weekly Study Hours</span>
+                <strong id="stat-weekly-hours" class="stat-value">0.0 hrs</strong>
+              </div>
+            </div>
+            <div class="stat-card card barca-stat-card stat-crimson">
+              <div class="stat-icon purple">🎯</div>
+              <div>
+                <span class="stat-label">Study Progress</span>
+                <strong id="stat-progress" class="stat-value">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid barca-dashboard-grid">
+            <div class="card barca-dash-card">
+              <div class="card-header barca-dash-header">
+                <div>
+                  <span class="barca-dash-tag">WEEKLY LOAD</span>
+                  <h3>Weekly Study Overview (Mon – Sun)</h3>
+                </div>
+                <button type="button" class="btn btn-sm barca-btn-outline" data-nav-target="my-timetable">View Timetable</button>
+              </div>
+              <div id="weekly-overview-bars" class="weekly-bars barca-weekly-bars"></div>
+            </div>
+
+            <div class="card barca-dash-card">
+              <div class="card-header barca-dash-header">
+                <div>
+                  <span class="barca-dash-tag">NEXT UP</span>
+                  <h3>Upcoming Study Sessions</h3>
+                </div>
+                <button type="button" class="btn btn-sm barca-btn-blue" data-nav-target="create-timetable">+ Schedule</button>
+              </div>
+              <div id="dashboard-upcoming"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MY SUBJECTS -->
+        <section id="section-subjects" class="view-section">
+          <div class="two-col-layout barca-subjects-grid">
+            <div class="card barca-subject-form-card">
+              <div class="card-header barca-sub-header">
+                <div>
+                  <span class="barca-sub-tag">MODULE SETUP</span>
+                  <h3 id="subject-form-title">Add New Subject</h3>
+                </div>
+                <span class="badge barca-sub-badge">Custom</span>
+              </div>
+
+              <form id="subject-form" class="barca-sub-form">
+                <input type="hidden" id="subject-edit-id" />
+                <div class="form-group">
+                  <label for="subject-code">Subject Code (Optional)</label>
+                  <input type="text" id="subject-code" placeholder="e.g. CS 101" maxlength="30" />
+                </div>
+                <div class="form-group">
+                  <label for="subject-name">Subject / Module Name *</label>
+                  <input type="text" id="subject-name" placeholder="Enter your subject name" required maxlength="100" />
+                </div>
+                <div class="form-group">
+                  <label for="subject-difficulty">Difficulty Level *</label>
+                  <select id="subject-difficulty" required>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Difficult">Difficult</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="subject-notes">Personal Notes (Optional)</label>
+                  <textarea id="subject-notes" rows="3" placeholder="Study focus, syllabus notes, or reminders..."></textarea>
+                </div>
+                <div class="form-actions barca-sub-actions">
+                  <button type="submit" class="btn barca-btn-blue" id="subject-submit-btn">Save Subject</button>
+                  <button type="button" class="btn btn-secondary hidden" id="subject-cancel-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card barca-subject-list-card">
+              <div class="card-header barca-sub-header">
+                <div>
+                  <span class="barca-sub-tag">YOUR LIBRARY</span>
+                  <h3>Registered Subjects (<span id="subjects-count">0</span>)</h3>
+                </div>
+                <input type="search" id="subject-search" class="search-input barca-search-input" placeholder="Search subject..." />
+              </div>
+              <div id="subjects-list" class="subjects-grid barca-subjects-cards"></div>
+            </div>
+          </div>
+        </section>
+
+       <!-- 3. CREATE TIMETABLE -->
+        <section id="section-create-timetable" class="view-section">
+          <div class="tabs-bar barca-create-tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-manual">✍️ Manual Timetable</button>
+            <button type="button" class="tab-btn" data-tab="tab-auto">⚡ Automatic Timetable</button>
+          </div>
+
+          <div id="tab-manual" class="tab-panel active card barca-create-card">
+            <div class="card-header barca-create-header">
+              <div class="barca-create-title">
+                <span class="barca-create-tag">CUSTOM SCHEDULE</span>
+                <h3>Manual Study Session Creator</h3>
+              </div>
+              <span class="badge barca-create-badge-blue">No Overlaps Allowed</span>
+            </div>
+
+            <div id="manual-no-subjects" class="alert-box warning hidden">
+              Please add a subject in <button type="button" class="link-btn" data-nav-target="subjects">My Subjects</button> first.
+            </div>
+
+            <form id="manual-form" class="form-grid barca-create-form">
+              <div class="form-group">
+                <label for="manual-subject">Subject *</label>
+                <select id="manual-subject" required></select>
+              </div>
+              <div class="form-group">
+                <label for="manual-date">Study Date *</label>
+                <input type="date" id="manual-date" required />
+              </div>
+              <div class="form-group">
+                <label for="manual-day">Day</label>
+                <input type="text" id="manual-day" readonly />
+              </div>
+              <div class="form-group">
+                <label for="manual-start">Start Time *</label>
+                <input type="time" id="manual-start" required />
+              </div>
+              <div class="form-group">
+                <label for="manual-end">End Time *</label>
+                <input type="time" id="manual-end" required />
+              </div>
+              <div class="form-group">
+                <label for="manual-type">Study Type *</label>
+                <select id="manual-type" required>
+                  <option value="Self Study">Self Study</option>
+                  <option value="Revision">Revision</option>
+                  <option value="Assignment">Assignment</option>
+                  <option value="Reading">Reading</option>
+                  <option value="Practice">Practice</option>
+                  <option value="Examination Preparation">Examination Preparation</option>
+                  <option value="Research">Research</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="manual-location">Study Location (Optional)</label>
+                <input type="text" id="manual-location" placeholder="e.g. Library / Desk" />
+              </div>
+              <div class="form-group">
+                <label for="manual-notes">Notes (Optional)</label>
+                <input type="text" id="manual-notes" placeholder="Topic or task details" />
+              </div>
+              <div class="form-actions barca-create-actions full-width">
+                <button type="submit" class="btn barca-btn-manual">Add Session</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="tab-auto" class="tab-panel card barca-create-card">
+            <div class="card-header barca-create-header">
+              <div class="barca-create-title">
+                <span class="barca-create-tag">SMART GENERATOR</span>
+                <h3>Automatic Balanced Timetable Generator</h3>
+              </div>
+              <span class="badge barca-create-badge-gold">Uses Your Subjects Only</span>
+            </div>
+
+            <div id="auto-no-subjects" class="alert-box warning hidden">
+              Create your subjects in <button type="button" class="link-btn" data-nav-target="subjects">My Subjects</button> before auto-generating a schedule.
+            </div>
+
+            <form id="auto-form" class="form-grid barca-create-form">
+              <div class="form-group">
+                <label for="auto-week-start">Week Starting (Monday) *</label>
+                <input type="date" id="auto-week-start" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-start-time">Daily Study Start Time *</label>
+                <input type="time" id="auto-start-time" value="08:00" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-end-time">Daily Study End Time *</label>
+                <input type="time" id="auto-end-time" value="18:00" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-daily-hours">Max Study Hours / Day *</label>
+                <input type="number" id="auto-daily-hours" min="1" max="14" step="0.5" value="4" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-session-mins">Session Duration (mins) *</label>
+                <input type="number" id="auto-session-mins" min="15" max="180" step="5" value="60" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-break-mins">Break Between Sessions (mins) *</label>
+                <input type="number" id="auto-break-mins" min="5" max="60" step="5" value="15" required />
+              </div>
+              <div class="form-group">
+                <label for="auto-location">Study Location (Optional)</label>
+                <input type="text" id="auto-location" placeholder="e.g. Home / Library" />
+              </div>
+              <div class="form-group">
+                <label for="auto-conflict-mode">Week Schedule Mode</label>
+                <select id="auto-conflict-mode">
+                  <option value="keep">Keep existing sessions &amp; fill free slots</option>
+                  <option value="replace">Replace sessions in selected week</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Available Study Days (Monday – Sunday) *</label>
+                <div class="days-row barca-days-row">
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Monday" checked /> Monday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Tuesday" checked /> Tuesday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Wednesday" checked /> Wednesday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Thursday" checked /> Thursday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Friday" checked /> Friday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Saturday" checked /> Saturday</label>
+                  <label class="day-chip"><input type="checkbox" name="auto-day" value="Sunday" /> Sunday</label>
+                </div>
+              </div>
+              <div class="form-actions barca-create-actions full-width">
+                <button type="submit" class="btn barca-btn-auto">⚡ Generate Timetable</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. MY TIMETABLE -->
+        <section id="section-my-timetable" class="view-section">
+          <div class="card barca-tt-card">
+            <div class="barca-tt-top">
+              <div>
+                <span class="barca-tt-tag">SCHEDULE VIEWER</span>
+                <h3>My Timetable</h3>
+              </div>
+              <span class="badge barca-tt-badge">Mon – Sun</span>
+            </div>
+
+            <div class="timetable-toolbar barca-tt-toolbar">
+              <div class="view-pills barca-view-pills">
+                <button type="button" class="view-pill active" data-view-mode="today">Today's Study Plan</button>
+                <button type="button" class="view-pill" data-view-mode="daily">Daily</button>
+                <button type="button" class="view-pill" data-view-mode="weekly">Weekly</button>
+                <button type="button" class="view-pill" data-view-mode="monthly">Monthly</button>
+              </div>
+
+              <div class="date-nav barca-date-nav">
+                <button type="button" class="btn btn-sm barca-nav-btn" id="tt-prev">◀ Prev</button>
+                <input type="date" id="tt-date" class="barca-date-input" />
+                <button type="button" class="btn btn-sm barca-today-btn" id="tt-today">Today</button>
+                <button type="button" class="btn btn-sm barca-nav-btn" id="tt-next">Next ▶</button>
+              </div>
+            </div>
+
+            <div id="tt-heading" class="period-banner barca-period-banner"></div>
+            <div id="tt-container" class="barca-tt-container"></div>
+          </div>
+        </section>
+
+      <!-- 5. STUDY PROGRESS -->
+        <section id="section-progress" class="view-section">
+          <div class="stats-grid three-cols barca-progress-grid">
+            <div class="card barca-progress-stat stat-blue">
+              <div class="barca-stat-top">
+                <span class="barca-progress-tag">DAILY TRACK</span>
+                <h4>Today's Progress</h4>
+              </div>
+              <div class="progress-track barca-track"><div id="bar-today" class="progress-bar barca-fill-blue" style="width:0%"></div></div>
+              <p id="text-today" class="small-muted">0 of 0 completed (0%)</p>
+            </div>
+
+            <div class="card barca-progress-stat stat-gold">
+              <div class="barca-stat-top">
+                <span class="barca-progress-tag">WEEKLY TRACK</span>
+                <h4>Weekly Progress</h4>
+              </div>
+              <div class="progress-track barca-track"><div id="bar-week" class="progress-bar barca-fill-gold" style="width:0%"></div></div>
+              <p id="text-week" class="small-muted">0 of 0 completed (0%)</p>
+            </div>
+
+            <div class="card barca-progress-stat stat-crimson">
+              <div class="barca-stat-top">
+                <span class="barca-progress-tag">TIME LOGGED</span>
+                <h4>Actual Studied Time</h4>
+              </div>
+              <strong id="actual-studied-hours" class="big-num barca-big-num">0.0 hrs</strong>
+              <p class="small-muted">Total recorded study time</p>
+            </div>
+          </div>
+
+          <div class="card barca-progress-card">
+            <div class="card-header barca-progress-header">
+              <div class="barca-progress-title">
+                <span class="barca-progress-tag">MODULES</span>
+                <h3>Subject Progress Breakdown</h3>
+              </div>
+              <span class="badge barca-progress-badge">By Subject</span>
+            </div>
+            <div id="subject-progress-bars" class="barca-subject-bars"></div>
+          </div>
+
+          <div class="card barca-progress-card">
+            <div class="card-header barca-progress-header">
+              <div class="barca-progress-title">
+                <span class="barca-progress-tag">ACTIVITY LOG</span>
+                <h3>Session Completion &amp; Notes Log</h3>
+              </div>
+              <select id="progress-status-filter" class="search-input barca-filter-select">
+                <option value="all">All Sessions</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div id="progress-log-table" class="table-responsive barca-progress-table"></div>
+          </div>
+        </section>
+
+        <!-- 6. STUDY TIMER -->
+        <section id="section-timer" class="view-section">
+          <div class="two-col-layout barca-timer-grid">
+            <div class="card timer-card barca-timer-card">
+              <div class="card-header barca-timer-header">
+                <div class="barca-timer-title-wrap">
+                  <span class="barca-timer-tag">FOCUS CLOCK</span>
+                  <h3>Study Countdown Timer</h3>
+                </div>
+                <span id="timer-mode-label" class="badge barca-timer-badge">Study</span>
+              </div>
+
+              <div class="timer-presets barca-timer-presets">
+                <button type="button" class="preset-btn active" data-mode="study">Study</button>
+                <button type="button" class="preset-btn" data-mode="short">Short Break</button>
+                <button type="button" class="preset-btn" data-mode="long">Long Break</button>
+              </div>
+
+              <div class="timer-circle barca-timer-circle">
+                <div id="timer-display" class="timer-clock barca-timer-clock">45:00</div>
+              </div>
+
+              <div class="form-group barca-timer-link">
+                <label for="timer-link-session">Link Session (Optional)</label>
+                <select id="timer-link-session">
+                  <option value="">-- Unlinked Focus Session --</option>
+                </select>
+              </div>
+
+              <div class="timer-controls barca-timer-controls">
+                <button type="button" id="timer-start" class="btn barca-btn-start">▶ Start</button>
+                <button type="button" id="timer-pause" class="btn barca-btn-pause">⏸ Pause</button>
+                <button type="button" id="timer-reset" class="btn barca-btn-reset">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="card barca-prefs-card">
+              <div class="card-header barca-timer-header">
+                <div class="barca-timer-title-wrap">
+                  <span class="barca-timer-tag">SCHEDULE RULES</span>
+                  <h3>Break &amp; Time Preferences</h3>
+                </div>
+                <span class="badge barca-timer-badge-alt">Daily Rhythm</span>
+              </div>
+
+              <form id="time-prefs-form" class="form-grid barca-prefs-form">
+                <div class="form-group">
+                  <label for="pref-study-mins">Study Duration (mins)</label>
+                  <input type="number" id="pref-study-mins" min="5" max="240" value="45" required />
+                </div>
+                <div class="form-group">
+                  <label for="pref-short-break">Short Break (mins)</label>
+                  <input type="number" id="pref-short-break" min="1" max="60" value="10" required />
+                </div>
+                <div class="form-group">
+                  <label for="pref-long-break">Long Break (mins)</label>
+                  <input type="number" id="pref-long-break" min="5" max="120" value="30" required />
+                </div>
+                <div class="form-group">
+                  <label for="pref-avail-hours">Daily Available Study Hours</label>
+                  <input type="number" id="pref-avail-hours" min="0.5" max="18" step="0.5" value="4" required />
+                </div>
+                <div class="form-group">
+                  <label for="pref-wake">Preferred Wake-Up Time</label>
+                  <input type="time" id="pref-wake" value="06:00" />
+                </div>
+                <div class="form-group">
+                  <label for="pref-sleep">Preferred Sleeping Time</label>
+                  <input type="time" id="pref-sleep" value="22:30" />
+                </div>
+                <div class="form-actions barca-prefs-actions full-width">
+                  <button type="submit" class="btn barca-btn-save-prefs">Save Preferences</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. EXPORT PDF -->
+        <section id="section-export-pdf" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Export &amp; Print Personal Study Timetable</h3>
+              <button type="button" id="btn-print-pdf" class="btn btn-primary">🖨️ Download / Print PDF</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pdf-period-type">Timetable Period</label>
+                <select id="pdf-period-type">
+                  <option value="weekly">Weekly Timetable</option>
+                  <option value="daily">Daily Timetable</option>
+                  <option value="monthly">Monthly Timetable</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pdf-ref-date">Reference Date</label>
+                <input type="date" id="pdf-ref-date" />
+              </div>
+              <div class="form-group" style="display:flex; align-items:flex-end;">
+                <button type="button" id="btn-refresh-pdf" class="btn btn-secondary btn-block">Refresh Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-preview-box">
+            <div id="pdf-preview-content" class="pdf-sheet"></div>
+          </div>
+        </section>
+
+        <!-- 8. MY PROFILE -->
+        <section id="section-profile" class="view-section">
+          <div class="card barca-profile-card">
+            <div class="card-header barca-profile-header">
+              <div class="barca-header-left">
+                <span class="barca-crest-pill">BLAUGRANA</span>
+                <div>
+                  <h3>My Profile</h3>
+                  <p class="small-muted">Personal &amp; academic details for your study timetable and PDF export</p>
+                </div>
+              </div>
+              <span class="badge barca-badge">Saved on This Device</span>
+            </div>
+
+            <form id="profile-form" class="form-grid barca-profile-form">
+              <div class="profile-pic-bar barca-avatar-box full-width">
+                <img id="profile-pic-preview" src="assets/logo.webp" alt="Profile Photo" class="profile-avatar-lg barca-avatar-ring" />
+                <div class="barca-avatar-actions">
+                  <span class="barca-avatar-title">Profile Picture (Optional)</span>
+                  <div class="barca-btn-row">
+                    <label for="profile-pic-file" class="btn btn-sm btn-primary">Choose Picture</label>
+                    <input type="file" id="profile-pic-file" accept="image/*" class="hidden" />
+                    <button type="button" id="profile-pic-remove" class="btn btn-sm barca-btn-crimson">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="p-fullname">Full Name *</label>
+                <input type="text" id="p-fullname" placeholder="Enter full name" required />
+              </div>
+
+              <div class="form-group">
+                <label for="p-regno">Registration Number (Optional)</label>
+                <input type="text" id="p-regno" placeholder="Optional" />
+              </div>
+
+              <div class="form-group">
+                <label for="p-institution">Institution (Optional)</label>
+                <input type="text" id="p-institution" placeholder="Optional" />
+              </div>
+
+              <div class="form-group">
+                <label for="p-course">Course / Programme (Optional)</label>
+                <input type="text" id="p-course" placeholder="Optional" />
+              </div>
+
+              <div class="form-group">
+                <label for="p-semester">Semester (Optional)</label>
+                <input type="text" id="p-semester" placeholder="Optional" />
+              </div>
+
+              <div class="form-group">
+                <label for="p-year">Academic Year (Optional)</label>
+                <input type="text" id="p-year" placeholder="Optional" />
+              </div>
+
+              <div class="form-actions barca-save-bar full-width">
+                <button type="submit" class="btn barca-btn-gold">Save Profile</button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- 9. SETTINGS -->
+        <section id="section-settings" class="view-section">
+          <div class="two-col-layout settings-barca-grid">
+            <div class="card settings-card settings-theme-card">
+              <div class="card-header settings-card-header">
+                <div class="settings-title-wrap">
+                  <span class="settings-pill-tag">APPEARANCE</span>
+                  <h3>Theme Settings</h3>
+                </div>
+                <span class="badge settings-badge">Light / Dark</span>
+              </div>
+
+              <div class="setting-item settings-theme-box">
+                <div>
+                  <strong>Light Mode (Royal White &amp; Gold) / Dark Mode (Barcelona Blaugrana)</strong>
+                  <p class="small-muted">Switch between bright white &amp; gold light mode and deep Blaugrana dark mode.</p>
+                </div>
+                <button type="button" id="settings-toggle-theme" class="btn settings-btn-gold">Toggle Theme</button>
+              </div>
+            </div>
+
+            <div class="card settings-card settings-backup-card">
+              <div class="card-header settings-card-header">
+                <div class="settings-title-wrap">
+                  <span class="settings-pill-tag">LOCALSTORAGE</span>
+                  <h3>LocalStorage Data Backup</h3>
+                </div>
+                <span class="badge settings-badge">Device Only</span>
+              </div>
+
+              <p class="small-muted settings-note">
+                Data is stored in LocalStorage on this device only (no cross-device cloud sync).
+              </p>
+
+              <div class="stacked-btns">
+                <button type="button" id="btn-export-json" class="btn settings-btn-blue">⬇️ Export Backup as JSON</button>
+                <label for="input-import-json" class="btn settings-btn-outline-barca" style="text-align:center; cursor:pointer;">⬆️ Import Backup from JSON</label>
+                <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+                <button type="button" id="btn-clear-all" class="btn settings-btn-crimson">🗑️ Clear All Data</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. ABOUT -->
+        <section id="section-about" class="view-section">
+          <div class="card about-card barca-about-card">
+            <div class="about-top barca-about-banner">
+              <div class="barca-about-ribbon">BLAUGRANA EDITION • STATIC PWA</div>
+              <img src="assets/logo.webp" alt="MY DAILY PLAN Logo" class="about-logo barca-about-logo" />
+              <h2 class="barca-about-title">MY DAILY PLAN</h2>
+              <p class="barca-about-subtitle">Personal Study Timetable Maker – Static Web Application</p>
+              <span class="badge barca-about-badge">SON OF ISRAEL – SOFTWARE DEVELOPER</span>
+            </div>
+
+            <div class="barca-about-body">
+              <p class="barca-about-desc">
+                MY DAILY PLAN runs completely in your browser using HTML5, CSS3, Vanilla JavaScript, and LocalStorage—with zero server-side databases. Create custom subjects, schedule manual or automatic weekly study sessions, track progress, and print or export PDF timetables.
+              </p>
+
+              <div class="barca-about-highlights">
+                <div class="barca-about-chip">
+                  <strong>100% Local</strong>
+                  <span>Saved in LocalStorage</span>
+                </div>
+                <div class="barca-about-chip">
+                  <strong>Flexible Plans</strong>
+                  <span>Manual &amp; Auto Schedules</span>
+                </div>
+                <div class="barca-about-chip">
+                  <strong>Ready PDF</strong>
+                  <span>Clean Print &amp; Export</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-foot barca-about-foot">
+              Powered by <strong>SON OF ISRAEL SOFTWARE DEVELOPER</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Root -->
+  <div id="print-root" class="print-only"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
